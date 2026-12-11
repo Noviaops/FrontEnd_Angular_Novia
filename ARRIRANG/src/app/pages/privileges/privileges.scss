@@ -1,0 +1,8 @@
+.permission-role { padding: 14px 0; border-bottom: 1px solid var(--bs-border-color); }
+.permission-role summary { display: flex; justify-content: space-between; cursor: pointer; color: var(--bh-navy); }
+.permission-role summary span, .permission-item small { color: var(--bs-secondary-color); }
+.permission-item { display: flex; align-items: flex-start; gap: 10px; height: 100%; padding: 10px; border: 1px solid var(--bs-border-color); border-radius: 10px; }
+.permission-item input { margin-top: 4px; accent-color: var(--bh-purple); }
+.permission-item span { display: grid; }
+.permission-item strong { font-size: .88rem; }
+.permission-item small { font-size: .78rem; }

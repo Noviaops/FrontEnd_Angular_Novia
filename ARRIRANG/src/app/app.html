@@ -1,0 +1,28 @@
+<div class="app-wrapper" [class.sidebar-collapse]="sidebarCollapsed()" [class.sidebar-open]="sidebarOpen()">
+  @for (error of storageStatus.errors(); track error) {
+    <div class="alert alert-warning m-3 mb-0" role="alert">{{ error }}</div>
+  }
+  <div class="toast-stack" aria-live="polite" aria-atomic="true">
+    @for (notice of notifications.notices(); track notice.id) {
+      <div class="app-toast" [class.toast-error]="notice.type === 'danger'">
+        <i class="bi" [class.bi-check-circle-fill]="notice.type === 'success'" [class.bi-exclamation-circle-fill]="notice.type === 'danger'"></i>
+        <span>{{ notice.message }}</span>
+        <button type="button" aria-label="Dismiss" (click)="notifications.dismiss(notice.id)">×</button>
+      </div>
+    }
+  </div>
+  <app-header (toggleSidebar)="toggleSidebar()" />
+  <app-sidebar (navigate)="closeSidebar()" />
+
+  @if (sidebarOpen()) {
+    <button class="sidebar-overlay" type="button" aria-label="Close sidebar" (click)="closeSidebar()"></button>
+  }
+
+  <main class="app-main">
+    <div class="app-content">
+      <div class="container-fluid">
+        <router-outlet />
+      </div>
+    </div>
+  </main>
+</div>

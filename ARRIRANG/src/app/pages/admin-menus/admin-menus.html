@@ -1,0 +1,22 @@
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Menus</h1></div></div>
+<div class="row g-3">
+  @if (canManage()) {
+    <div class="col-lg-4"><article class="card dashboard-card"><div class="card-header"><h3>{{ editingId() === null ? 'Add menu' : 'Edit menu' }}</h3></div><div class="card-body"><form [formGroup]="form" (ngSubmit)="save()">
+      <label class="form-label">Label</label><input class="form-control" formControlName="label" />
+      <label class="form-label mt-3">Route</label><input class="form-control" formControlName="route" placeholder="/custom/123" />
+      <label class="form-label mt-3">Parent</label><select class="form-select" formControlName="parentId"><option [ngValue]="null">No parent</option>@for (menu of menus(); track menu.id) { <option [ngValue]="menu.id" [disabled]="editingId() === menu.id">{{ menu.label }}</option> }</select>
+      <label class="form-label mt-3">Icon</label><input class="form-control" formControlName="icon" />
+      <label class="form-label mt-3">Permission key</label><input class="form-control" formControlName="permissionKey" placeholder="products.view" />
+      <label class="form-label mt-3">Sort order</label><input class="form-control" type="number" formControlName="sortOrder" />
+      <button class="btn btn-purple w-100 mt-3" type="submit">{{ editingId() === null ? 'Add menu' : 'Save changes' }}</button>
+    </form></div></article></div>
+  }
+  <div class="col-lg-8"><article class="card dashboard-card"><div class="card-header"><h3>Menu structure <span class="badge badge-demo ms-2">{{ apiMode ? 'API data' : 'Demo data' }}</span></h3></div>
+    @if (loading()) { <div class="p-3" role="status"><span class="spinner-border spinner-border-sm me-2"></span>Loading menus...</div> }
+    @else if (loadError()) { <div class="alert alert-danger m-3" role="alert">{{ loadError() }} <button class="btn btn-sm btn-outline-danger ms-2" type="button" (click)="loadMenus()">Retry</button></div> }
+    <div class="card-body p-0 table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Menu</th><th>Route</th><th>Parent</th><th></th></tr></thead><tbody>
+      @for (menu of menus(); track menu.id) {<tr><td><i class="bi {{ menu.icon }} me-2"></i><strong>{{ menu.label }}</strong></td><td>{{ menu.route }}</td><td>{{ menu.parentId ?? 'Root' }}</td><td class="text-end">@if (canManage()) {<button class="icon-button" type="button" aria-label="Edit" (click)="edit(menu)"><i class="bi bi-pencil"></i></button><button class="icon-button danger" type="button" aria-label="Delete" (click)="delete(menu.id)"><i class="bi bi-trash"></i></button>}</td></tr>}
+      @empty { @if (!loading() && !loadError()) { <tr><td colspan="4"><div class="empty-state"><p>No menus available.</p></div></td></tr> } }
+    </tbody></table></div>
+  </article></div>
+</div>
