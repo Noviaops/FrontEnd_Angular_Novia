@@ -1,6 +1,0 @@
-@BORahaeHub.API_HostAddress = http://localhost:5067
-
-GET {{BORahaeHub.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
